@@ -41,9 +41,16 @@ Unofficial template for running Hytale Server (Early Access) on PufferPanel, bas
 
 ### Server & Gameplay
 Only shown and synced when **Manage Config from Panel** is enabled:
-- **Server Name**, **MOTD**, **Password**, **Maximum Players**, **View Radius**, **Game Mode** (`Adventure` / `Creative`)
-- **World Seed**, **Fall Damage**, **PvP Enabled**, **NPC Spawning**
-- **Death Respawn Type**, **Items Loss Mode**, **Items Amount Loss %**, **Items Durability Loss %**
+- **Server Name**, **MOTD**, **Password**, **Maximum Players**, **View Radius**, **Game Mode** (`Adventure` / `Creative`), **Gameplay Config** (default `Default`)
+- **World Seed** (only applied when creating a new world, i.e., when `universe/worlds/default/config.json` does not exist; existing worlds are never overwritten), **Fall Damage**, **PvP Enabled**, **NPC Spawning**, **Freeze All NPCs**, **Pause Game Time**
+- **Death Respawn Type**, **Items Loss Mode** (`Configured` / `All` / `None`)
+
+### Death Item Loss
+Only shown and synced when **Manage Config from Panel** is enabled and **Items Loss Mode** is `Configured`:
+- **Items Amount Loss %**, **Items Durability Loss %**
+
+### Day & Night Cycle
+Only shown and synced when **Manage Config from Panel** is enabled and **Pause Game Time** is disabled:
 - **Daytime Duration (s)**, **Nighttime Duration (s)**
 
 ### Backup
