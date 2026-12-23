@@ -12,7 +12,7 @@ Unofficial template for running Hytale Server (Early Access) on PufferPanel, bas
 
 ## Requirements
 - PufferPanel v3 (recommended; v2 has known Docker execution issues)
-- Linux amd64
+- Linux amd64 (`glibc >= 2.36`, e.g., Ubuntu 24.04+ / Debian 12+ when running in `host` mode; required by the bundled `libzstd.so`)
 - Minimum 4 GB RAM recommended
 - Docker (optional; uses `eclipse-temurin:25`)
 

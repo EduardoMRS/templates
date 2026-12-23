@@ -253,7 +253,7 @@
       "type": "string",
       "value": "",
       "display": "World Seed",
-      "desc": "Seed for world generation (leave empty for random).",
+      "desc": "Numeric seed for world generation (integer, leave empty for random).",
       "required": false,
       "userEdit": true
     },
@@ -383,9 +383,15 @@
     },
     {
       "type": "writefile",
-      "if": "!file_exists('universe/worlds/default/config.json')",
+      "if": "!file_exists('universe/worlds/default/config.json') && seed == ''",
       "target": "universe/worlds/default/config.json",
-      "text": "{\n  \"Seed\": \"${seed}\",\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
+      "text": "{\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
+    },
+    {
+      "type": "writefile",
+      "if": "!file_exists('universe/worlds/default/config.json') && seed != ''",
+      "target": "universe/worlds/default/config.json",
+      "text": "{\n  \"Seed\": ${seed},\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
     }
   ],
   "run": {
@@ -504,17 +510,31 @@
       },
       {
         "type": "writefile",
-        "if": "manage_config && !file_exists('universe/worlds/default/config.json')",
+        "if": "manage_config && !file_exists('universe/worlds/default/config.json') && seed == ''",
         "target": "universe/worlds/default/config.json",
-        "text": "{\n  \"Seed\": \"${seed}\",\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
+        "text": "{\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
+      },
+      {
+        "type": "writefile",
+        "if": "manage_config && !file_exists('universe/worlds/default/config.json') && seed != ''",
+        "target": "universe/worlds/default/config.json",
+        "text": "{\n  \"Seed\": ${seed},\n  \"IsFallDamageEnabled\": ${is_fall_damage_enabled},\n  \"IsPvpEnabled\": ${is_pvp_enabled},\n  \"IsSpawningNPC\": ${is_spawning_npc},\n  \"GameMode\": \"${gamemode}\",\n  \"Death\": {\n    \"RespawnController\": {\n      \"Type\": \"${death_respawn_type}\"\n    },\n    \"ItemsLossMode\": \"${items_loss_mode}\",\n    \"ItemsAmountLossPercentage\": ${items_amount_loss_percentage},\n    \"ItemsDurabilityLossPercentage\": ${items_durability_loss_percentage}\n  },\n  \"DaytimeDurationSeconds\": ${daytime_duration_seconds},\n  \"NighttimeDurationSeconds\": ${nighttime_duration_seconds}\n}\n"
       },
       {
         "type": "alterfile",
-        "if": "manage_config && file_exists('universe/worlds/default/config.json')",
+        "if": "manage_config && file_exists('universe/worlds/default/config.json') && seed == ''",
         "file": "universe/worlds/default/config.json",
         "regex": true,
-        "search": "\"Seed\":\\s*\"[^\"]*\"",
-        "replace": "\"Seed\": \"${seed}\""
+        "search": "\\s*\"Seed\":\\s*\"\",\\r?\\n",
+        "replace": "\n"
+      },
+      {
+        "type": "alterfile",
+        "if": "manage_config && file_exists('universe/worlds/default/config.json') && seed != ''",
+        "file": "universe/worlds/default/config.json",
+        "regex": true,
+        "search": "\"Seed\":\\s*(\"[0-9]*\"|-?[0-9]+)",
+        "replace": "\"Seed\": ${seed}"
       },
       {
         "type": "alterfile",
